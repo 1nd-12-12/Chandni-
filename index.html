@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>Chandni — A Letter From My Heart</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --cream:#f6e9d9;
+ --gold:#e6c9a3;
+ --lav:#c4b6df;
+ --muted:#d0c8c2;
+}
+html{scroll-behavior:smooth}
+body{
+ background:#121827;color:var(--cream);
+ font-family:'DM Sans',sans-serif;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ z-index:5;opacity:.12;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+}
+#intro{
+ position:fixed;inset:0;z-index:100;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:25px;
+ background:
+ radial-gradient(ellipse at 50% 35%,#596b914c,transparent 65%),
+ linear-gradient(140deg,#17263c,#30283e 55%,#182538);
+ transition:opacity 1.3s;
+}
+.intro-orb{
+ width:130px;height:130px;border-radius:50%;
+ margin:0 auto 35px;
+ background:radial-gradient(circle at 35% 30%,#fff5d8,#e3c6a0 30%,#7c7693 70%,transparent 72%);
+ box-shadow:0 0 70px #d9c5ef55;
+ animation:float 5s infinite ease-in-out;
+}
+@keyframes float{50%{transform:translateY(-13px)}}
+.eyebrow{font-size:10px;letter-spacing:5px;color:var(--gold)}
+h1,h2,h3,.serif{
+ font-family:'Cormorant Garamond',serif;
+ font-weight:300;
+}
+.intro-name{font-size:clamp(65px,15vw,105px);font-style:italic;margin:18px 0}
+.intro-sub{color:#d0c8c2;font-size:13px;line-height:2;margin-bottom:30px}
+.btn{
+ display:inline-block;border:1px solid #e6c9a3a0;
+ color:var(--cream);background:#ffffff0c;
+ padding:15px 27px;border-radius:40px;
+ font-size:10px;letter-spacing:3px;
+ cursor:pointer;transition:.4s;
+}
+.btn:hover{background:#e6c9a3;color:#1a2030}
+#site{opacity:0;transition:opacity 1.5s}
+.hero{
+ min-height:100svh;position:relative;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;overflow:hidden;
+}
+.hero video,.video-bg{
+ position:absolute;inset:0;width:100%;height:100%;
+ object-fit:cover;
+}
+.hero video{opacity:.72}
+.hero:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(180deg,#131c2a22 0%,#151b2c55 50%,#151b2c 100%);
+}
+.hero-content{position:relative;z-index:2;padding:25px}
+.hero h1{
+ font-size:clamp(90px,19vw,175px);
+ font-style:italic;line-height:1;
+ text-shadow:0 5px 40px #151727;
+}
+.hero .sub{
+ letter-spacing:4px;font-size:10px;
+ margin:25px 0;color:#eee0d2;
+}
+.hero-line{
+ width:1px;height:65px;
+ background:linear-gradient(transparent,var(--gold));
+ margin:35px auto 0;
+}
+.top-tag{
+ position:absolute;z-index:3;top:30px;
+ left:0;right:0;text-align:center;
+ letter-spacing:4px;font-size:9px;
+}
+.scroll{
+ position:absolute;bottom:30px;z-index:3;
+ font-size:9px;letter-spacing:4px;
+}
+section{position:relative;overflow:hidden}
+.section-inner{position:relative;z-index:2}
+.center{text-align:center}
+.story{
+ padding:130px 23px;
+ background:
+ linear-gradient(110deg,#1c2b3eeb,#27283ed9),
+ url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1600") center/cover;
+}
+.heading{
+ font-size:clamp(45px,10vw,75px);
+ line-height:1.1;font-style:italic;
+ margin:22px 0;
+}
+.copy{
+ max-width:530px;margin:auto;
+ font-size:14px;line-height:2.1;
+ font-weight:300;color:#e0d8d2;
+}
+.glow{
+ color:var(--gold);
+ text-shadow:0 0 35px #f4cfa266;
+}
+.gallery-section{
+ padding:110px 20px 130px;
+ background:linear-gradient(160deg,#1a2638,#302c43,#192637);
+}
+.gallery{
+ max-width:950px;margin:55px auto 0;
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:15px;
+}
+.frame{
+ position:relative;height:290px;overflow:hidden;
+ border:1px solid #ffffff22;
+ border-radius:5px;
+}
+.frame:nth-child(2),.frame:nth-child(4){margin-top:55px}
+.frame img{
+ width:100%;height:100%;object-fit:cover;
+ transition:1.1s;filter:saturate(.78);
+}
+.frame:hover img{transform:scale(1.08);filter:saturate(1)}
+.frame:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(transparent 55%,#101827b8);
+}
+.frame span{
+ position:absolute;bottom:18px;left:18px;
+ z-index:1;font-size:9px;letter-spacing:3px;
+}
+.wide-scene{
+ min-height:75vh;position:relative;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:70px 25px;
+}
+.wide-scene img{
+ position:absolute;inset:0;width:100%;height:100%;
+ object-fit:cover;
+}
+.wide-scene:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(90deg,#172034aa,#24223988);
+}
+.wide-text{position:relative;z-index:2}
+.wide-text h2{font-size:clamp(45px,10vw,85px)}
+.letter-section{
+ padding:120px 20px;
+ background:
+ linear-gradient(120deg,#1c2838f5,#333047ed),
+ url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1500") center/cover;
+}
+.letter{
+ max-width:620px;margin:45px auto 0;
+ padding:40px 32px;
+ background:linear-gradient(145deg,#ffffff12,#ffffff06);
+ border:1px solid #ffffff30;
+ box-shadow:0 25px 80px #090d1844;
+ backdrop-filter:blur(18px);
+ border-radius:5px;
+}
+.letter .dear{
+ font-size:38px;font-style:italic;
+ color:var(--gold);margin-bottom:28px;
+}
+.letter p{
+ color:#e4dcd5;font-size:14px;
+ line-height:2.15;margin-bottom:21px;
+ font-weight:300;
+}
+.sign{
+ font-size:35px;font-style:italic;
+ color:var(--gold);margin-top:35px;
+}
+.surprise-section{
+ padding:120px 22px;
+ background:
+ linear-gradient(150deg,#1b2739e8,#383149eb),
+ url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1500") center/cover;
+}
+.surprise-card{
+ max-width:490px;margin:45px auto 0;
+ padding:45px 25px;text-align:center;
+ background:#ffffff0b;
+ border:1px solid #ffffff30;
+ backdrop-filter:blur(14px);
+ border-radius:8px;
+}
+.moon{font-size:42px;margin-bottom:20px}
+.surprise-card h3{font-size:35px;margin-bottom:17px}
+.hidden-message{
+ display:none;margin-top:30px;
+ color:#e9d9c8;line-height:2;
+ font-size:14px;
+}
+.final{
+ min-height:95svh;display:flex;
+ align-items:center;justify-content:center;
+ text-align:center;padding:40px 20px;
+ background:
+ linear-gradient(180deg,#1b2639a8,#172034ed),
+ url("https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1600") center/cover;
+}
+.final h2{font-size:clamp(60px,13vw,105px);line-height:1.05;font-style:italic}
+.final p{font-size:13px;line-height:2;margin-top:28px;color:#ddd}
+footer{
+ padding:30px 15px;text-align:center;
+ background:#172034;color:#b3a9a6;
+ font-size:9px;letter-spacing:3px;
+}
+.fade{
+ opacity:0;transform:translateY(35px);
+ transition:opacity 1.1s,transform 1.1s;
+}
+.fade.visible{opacity:1;transform:translateY(0)}
+.petals{
+ position:fixed;inset:0;pointer-events:none;
+ z-index:4;overflow:hidden;
+}
+.petal{
+ position:absolute;top:-30px;
+ color:#edcfca;opacity:.5;
+ animation:fall linear infinite;
+}
+@keyframes fall{
+ to{transform:translate3d(70px,110vh,0) rotate(600deg)}
+}
+@media(max-width:600px){
+ .gallery{gap:9px}
+ .frame{height:220px}
+ .frame:nth-child(2),.frame:nth-child(4){margin-top:35px}
+ .letter{padding:30px 22px}
+ .story,.gallery-section,.letter-section,.surprise-section{padding-top:95px;padding-bottom:95px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+ .fade{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<div class="petals" id="petals"></div>
+
+<div id="intro">
+ <div>
+  <div class="intro-orb"></div>
+  <div class="eyebrow">A LETTER THAT TOOK TIME</div>
+  <h1 class="intro-name">Chandni</h1>
+  <p class="intro-sub">Some feelings deserve a quiet place.<br>Some words deserve honesty.</p>
+  <button class="btn" onclick="openLetter()">ENTER THIS LITTLE WORLD ✦</button>
+ </div>
+</div>
+
+<main id="site">
+
+<header class="hero">
+ <video autoplay muted loop playsinline
+ poster="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1400">
+  <source src="https://videos.pexels.com/video-files/3129671/3129671-hd_1920_1080_25fps.mp4" type="video/mp4">
+ </video>
+ <div class="top-tag">A STORY OF REGRET & GRATITUDE</div>
+ <div class="hero-content">
+  <div class="eyebrow">FOR SOMEONE FROM MY PAST</div>
+  <h1>Chandni.</h1>
+  <p class="sub">IF ONLY WORDS COULD TRAVEL BACK IN TIME.</p>
+  <button class="btn" onclick="go('story')">DISCOVER THE LETTER ↓</button>
+  <div class="hero-line"></div>
+ </div>
+ <div class="scroll">A LITTLE FURTHER ↓</div>
+</header>
+
+<section class="story center" id="story">
+ <div class="section-inner fade">
+  <div class="eyebrow">01 — A QUIET THOUGHT</div>
+  <h2 class="heading">Some chapters<br>stay with us.</h2>
+  <p class="copy">
+   Time moves forward, but sometimes it leaves
+   behind a few words that we never found the
+   courage to say.
+   <br><br>
+   This little place is for those words.
+  </p>
+ </div>
+</section>
+
+<section class="gallery-section center">
+ <div class="section-inner fade">
+  <div class="eyebrow">02 — BEAUTY IN LITTLE THINGS</div>
+  <h2 class="heading">A world of quiet feelings.</h2>
+  <p class="copy">
+   These are just beautiful scenes from the world.
+   Not our photographs, not our memories.
+   Just a little atmosphere for this letter.
+  </p>
+
+  <div class="gallery">
+   <div class="frame">
+    <img loading="lazy" src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900" alt="Golden sunset">
+    <span>THE LAST LIGHT</span>
+   </div>
+   <div class="frame">
+    <img loading="lazy" src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=900" alt="Ocean">
+    <span>QUIET WAVES</span>
+   </div>
+   <div class="frame">
+    <img loading="lazy" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900" alt="Mountain landscape">
+    <span>FAR AWAY</span>
+   </div>
+   <div class="frame">
+    <img loading="lazy" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900" alt="Night sky">
+    <span>UNDER THE SKY</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="wide-scene">
+ <img loading="lazy" src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1600" alt="Dreamy scenic landscape">
+ <div class="wide-text fade">
+  <div class="eyebrow">03 — IF I COULD SAY ONE THING</div>
+  <h2>I'm sorry,<br><i>Chandni.</i></h2>
+ </div>
+</section>
+
+<section class="letter-section center" id="letter">
+ <div class="section-inner fade">
+  <div class="eyebrow">04 — THE WORDS I OWE YOU</div>
+  <h2 class="heading">An honest apology.</h2>
+  <div class="letter">
+   <div class="dear">Dear Chandni,</div>
+   <p>
+    Pata nahi tum kabhi ye padhogi ya nahi,
+    lekin kuch baatein hain jo mujhe tumse kehni chahiye.
+   </p>
+   <p>
+    Maine tumhare saath bahut galat kiya.
+    Main apni galtiyon ko kisi wajah ke peeche
+    chhupana nahi chahta. Jo hua, uski
+    responsibility meri hai.
+   </p>
+   <p>
+    Shayad maine tumhe hurt kiya, tumhara trust
+    toda aur tumhe woh respect nahi di jiski
+    tum haqdar thi. Iske liye main dil se sorry hoon.
+   </p>
+   <p>
+    Main ye letter tumse wapas aane ki umeed
+    mein nahi likh raha. Tum par koi pressure
+    ya jawab dene ki responsibility nahi hai.
+   </p>
+   <p>
+    Bas chahta hoon ki tumhe pata ho ki mujhe
+    apni galtiyon ka ehsaas hai. Main unhe
+    badal nahi sakta, lekin unse seekh sakta hoon.
+   </p>
+   <p>
+    I genuinely hope tumhari zindagi mein
+    bahut saari khushiyan aayein. Tum hamesha
+    khush raho aur apna khayal rakho.
+   </p>
+   <div class="sign">I'm truly sorry. 🤍</div>
+  </div>
+ </div>
+</section>
+
+<section class="surprise-section center">
+ <div class="section-inner fade">
+  <div class="eyebrow">05 — A LITTLE SURPRISE</div>
+  <h2 class="heading">One final note.</h2>
+  <p class="copy">A little message hidden beneath the moonlight.</p>
+
+  <div class="surprise-card">
+   <div class="moon">🌙</div>
+   <h3>For Chandni</h3>
+   <p style="font-size:12px;color:#cfc4bf">Whenever you're ready, open this.</p>
+   <button class="btn" onclick="reveal()">UNFOLD THE MESSAGE ✧</button>
+   <div class="hidden-message" id="hidden">
+    <p>
+     You don't owe me forgiveness.<br>
+     You don't owe me another chance.<br><br>
+     I just hope the world is kind to you.
+     May you find happiness, peace and all
+     the beautiful things life has to offer.
+     <br><br>Take care, Chandni. 🤍
+    </p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="final">
+ <div class="fade">
+  <div class="eyebrow">UNTIL THE END OF THIS LETTER</div>
+  <h2>Be happy,<br><span class="glow">Chandni.</span></h2>
+  <p>No expectations. No pressure.<br>Just a sincere wish for your happiness.</p>
+  <div style="font-size:35px;margin-top:40px">🤍</div>
+ </div>
+</section>
+
+<footer>
+ MADE WITH HONESTY · FOR CHANDNI
+</footer>
+
+</main>
+
+<script>
+function openLetter(){
+ document.getElementById('intro').style.opacity='0';
+ setTimeout(()=>{
+  document.getElementById('intro').style.display='none';
+  document.getElementById('site').style.opacity='1';
+ },1000);
+}
+function go(id){
+ document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+function reveal(){
+ const el=document.getElementById('hidden');
+ el.style.display='block';
+ el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(e=>{
+  if(e.isIntersecting){
+   e.target.classList.add('visible');
+   observer.unobserve(e.target);
+  }
+ });
+},{threshold:.12});
+document.querySelectorAll('.fade').forEach(e=>observer.observe(e));
+
+const petals=document.getElementById('petals');
+for(let i=0;i<13;i++){
+ const p=document.createElement('span');
+ p.className='petal';
+ p.textContent=['✦','·','✧','❀'][i%4];
+ p.style.left=Math.random()*100+'%';
+ p.style.animationDuration=(9+Math.random()*12)+'s';
+ p.style.animationDelay=(-Math.random()*15)+'s';
+ p.style.fontSize=(10+Math.random()*12)+'px';
+ petals.appendChild(p);
+}
+</script>
+</body>
+</html>
